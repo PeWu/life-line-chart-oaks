@@ -108,7 +108,7 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       await host.setSettings({
         chartType: 'descendant',
         generations: 3,
-        orientation: 'horizontal',
+        orientation: 'vertical',
       });
       expect(host.queries.length).toBeGreaterThan(queriesBefore);
       expect(host.queries.at(-1)?.method).toBe('getDescendants');

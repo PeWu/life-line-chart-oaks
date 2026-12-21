@@ -26,7 +26,7 @@ export const DEFAULT_SETTINGS: PluginSettings = {
   chartType: 'ancestor',
   generations: 5,
   colorScheme: 'unique',
-  orientation: 'vertical',
+  orientation: 'horizontal',
   flipAxis: false,
   compactLayout: true,
   showDates: true,
@@ -129,8 +129,8 @@ export function buildSettingsSchema(locale?: string): SettingsSchema {
             label: m.orientation,
             default: DEFAULT_SETTINGS.orientation,
             options: [
-              { value: 'vertical', label: m.orientationVertical },
               { value: 'horizontal', label: m.orientationHorizontal },
+              { value: 'vertical', label: m.orientationVertical },
             ],
           },
         ],
