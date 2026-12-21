@@ -1,0 +1,20 @@
+{
+  "id": "life-line-chart-oaks",
+  "title": "Life Line Chart",
+  "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
+  "locales": {
+    "pl": {
+      "title": "Wykres linii życia",
+      "description": "Chronologiczny wykres przodków i potomków inspirowany dodatkiem Gramps LifeLineChartView: osie czasu dla każdego życia, połączenia małżeńskie i rodzicielskie, szacowanie brakujących dat oraz eksport do SVG, PNG, PDF i druku."
+    }
+  },
+  "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
+  "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": ["simple"],
+  "capabilities": {
+    "queries": ["getAncestors", "getDescendants"],
+    "requiresCompleteDataset": false
+  }
+}
