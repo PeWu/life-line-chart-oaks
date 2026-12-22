@@ -62,6 +62,64 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
     vi.restoreAllMocks();
   });
 
+  it('reports ready before data and rejects export during a local root change', async () => {
+    const data = createSampleData();
+    data.individuals[0]!.birth = { date: { year: 1890, qualifier: 'before' } };
+    data.individuals[1]!.birth = { date: { raw: 'ABT 1860' } };
+    data.families[0]!.marriage = {
+      date: { year: 1885, qualifier: 'between', end: { year: 1889 } },
+    };
+    let release!: () => void;
+    const host = createMockPluginHost<'simple'>({
+      onGetAncestors: async () => {
+        await new Promise<void>((resolve) => {
+          release = resolve;
+        });
+        return { format: 'simple', data, complete: true };
+      },
+    });
+    const handle = createPlugin<'simple'>(createLifeLineChartPluginCallbacks(), {
+      port: host.port,
+    });
+    try {
+      await host.waitForBooted();
+      const ready = await host.init({
+        rootPersonId: 'I1',
+        locale: 'en',
+        theme: 'light',
+        settings: { estimateMissingDates: false },
+      });
+      expect(ready.settingsSchema).toBeDefined();
+      expect(document.querySelector('.llc-person')).toBeNull();
+      await vi.waitFor(() => expect(release).toBeTypeOf('function'));
+      release();
+      await vi.waitFor(() => expect(document.querySelector('.llc-person')).not.toBeNull());
+      const root = document.querySelector('[data-person-id="I1"]')!;
+      expect(root.getAttribute('aria-label')).toContain('bef. 1890–?');
+      expect(root.querySelector('title')?.textContent).not.toContain('1898');
+      for (const format of ['svg', 'print-html'] as const) {
+        const out = String((await host.exportChart(format)).data);
+        expect(out).toContain('bet. 1885–1889');
+        expect(out).toContain('ABT 1860');
+        expect(out).toContain('bef. 1890–?');
+        expect(out).not.toContain('~1898');
+      }
+      const father = document.querySelector('[data-person-id="I2"]')!;
+      father.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      await vi.waitFor(() => expect(host.queries).toHaveLength(2));
+      await expect(host.exportChart('svg')).rejects.toThrow();
+      release();
+      await vi.waitFor(() =>
+        expect(document.querySelector('.llc-person.is-root')?.getAttribute('data-person-id')).toBe(
+          'I2',
+        ),
+      );
+      expect((await host.exportChart('svg')).data).not.toContain('Marek');
+    } finally {
+      handle.destroy();
+      host.close();
+    }
+  });
   it('completes full lifecycle: init, ancestor/descendant switch, selection, re-root, theme, locale, exports & destroy', async () => {
     const host = createMockPluginHost<'simple'>({
       defaultData: createSampleData(),
@@ -76,6 +134,7 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       await host.waitForBooted();
       const ready = await host.init({ rootPersonId: 'I1', locale: 'en', theme: 'light' });
 
+      await vi.waitFor(() => expect(document.querySelector('.llc-person')).not.toBeNull());
       expect(ready.supportedExports).toEqual(['svg', 'png', 'pdf', 'print-html']);
       expect(ready.settingsSchema?.sections).toHaveLength(2);
       expect(host.queries).toHaveLength(1);
@@ -91,6 +150,11 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       await host.flush();
       expect(host.selectedPeople).toContain('I2');
       expect(fatherNode.getAttribute('aria-pressed')).toBe('true');
+      expect(host.rootRequests).toHaveLength(0);
+
+      fatherNode.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: ' ' }));
+      await host.flush();
+      expect(host.selectedPeople.at(-1)).toBe('I2');
       expect(host.rootRequests).toHaveLength(0);
 
       // Selection pill offers explicit re-root button
@@ -124,7 +188,9 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
 
       // Locale switch updates schema and DOM labels
       await host.setLocale('pl');
-      expect(host.settingsSchemas.length).toBeGreaterThanOrEqual(1);
+      await vi.waitFor(() =>
+        expect(host.settingsSchemas.at(-1)?.sections[0]?.title).toBe('Wykres'),
+      );
       expect(document.querySelector('#llc-svg')?.getAttribute('aria-label')).toBe(
         'Wykres linii życia',
       );
@@ -141,6 +207,11 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       expect(String(printExport.data)).toContain('lang="pl"');
       expect(String(printExport.data)).toContain('Wykres linii życia');
 
+      for (const out of [svgExport, printExport]) {
+        const doc = new DOMParser().parseFromString(String(out.data), 'text/html');
+        expect(doc.querySelector('svg .llc-person title')).not.toBeNull();
+        expect(doc.querySelector('svg [role=button],svg [tabindex],svg [aria-pressed]')).toBeNull();
+      }
       // Unsupported export format rejects cleanly
       await expect(host.exportChart('unsupported' as never)).rejects.toThrow();
     } finally {
@@ -171,6 +242,10 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       await host.waitForBooted();
       // First query throws CANCELLED — should NOT report fatalError
       await host.init({ rootPersonId: 'I1', locale: 'en', theme: 'light' });
+      await vi.waitFor(() => expect(document.querySelector('.llc-retry')).not.toBeNull());
+      document.querySelector<HTMLButtonElement>('.llc-retry')!.click();
+      await vi.waitFor(() => expect(document.querySelector('.llc-person')).not.toBeNull());
+      expect(callCount).toBe(2);
       expect(host.fatalErrors).toHaveLength(0);
 
       // Second query succeeds on lazy source with complete: false -> shows partial notice
@@ -240,6 +315,7 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       await host.waitForBooted();
       await host.init({ rootPersonId: 'I1', locale: 'en', theme: 'light' });
 
+      await vi.waitFor(() => expect(document.querySelector('.llc-person')).not.toBeNull());
       const pngExport = await host.exportChart('png', { scale: 3 });
       expect(pngExport.mimeType).toBe('image/png');
       expect(Object.prototype.toString.call(pngExport.data)).toBe('[object ArrayBuffer]');

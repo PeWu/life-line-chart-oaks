@@ -3,6 +3,8 @@
  */
 
 export interface LifeLineMessages {
+  locale: string;
+  retry: string;
   title: string;
   sectionChart: string;
   sectionDisplay: string;
@@ -23,6 +25,7 @@ export interface LifeLineMessages {
   compactLayout: string;
   showDates: string;
   showMarriageDates: string;
+  estimateHelp: string;
   estimateMissingDates: string;
   unnamed: string;
   rootBadge: string;
@@ -45,6 +48,8 @@ export interface LifeLineMessages {
 }
 
 const EN: LifeLineMessages = {
+  locale: 'en',
+  retry: 'Retry',
   title: 'Life Line Chart',
   sectionChart: 'Chart',
   sectionDisplay: 'Display',
@@ -65,6 +70,8 @@ const EN: LifeLineMessages = {
   compactLayout: 'Compact layout',
   showDates: 'Show dates',
   showMarriageDates: 'Show marriages',
+  estimateHelp:
+    'With estimation off, ? marks unknown dates. Short bars are for selection, not recorded lifespans.',
   estimateMissingDates: 'Estimate missing dates',
   unnamed: 'N.N.',
   rootBadge: 'Root',
@@ -87,6 +94,8 @@ const EN: LifeLineMessages = {
 };
 
 const PL: LifeLineMessages = {
+  locale: 'pl',
+  retry: 'Spróbuj ponownie',
   title: 'Wykres linii życia',
   sectionChart: 'Wykres',
   sectionDisplay: 'Wyświetlanie',
@@ -107,6 +116,8 @@ const PL: LifeLineMessages = {
   compactLayout: 'Kompaktowy układ',
   showDates: 'Pokaż daty',
   showMarriageDates: 'Pokaż małżeństwa',
+  estimateHelp:
+    'Po wyłączeniu szacowania znak ? oznacza nieznaną datę. Krótkie paski służą do zaznaczania, nie wskazują długości życia.',
   estimateMissingDates: 'Szacuj brakujące daty',
   unnamed: 'N.N.',
   rootBadge: 'Główna',

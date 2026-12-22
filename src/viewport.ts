@@ -88,9 +88,17 @@ export class LifeLineViewport {
   }
 
   /** Clears the SVG and displays a centered status/empty message. */
-  showEmpty(msg: string): void {
+  showEmpty(msg: string, retry?: () => void): void {
     this.vp.setSelectionPill(null);
     this.vp.showEmpty(msg);
+    if (retry) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'llc-retry';
+      button.textContent = this.messages.retry;
+      button.onclick = retry;
+      this.svgEl.parentElement?.parentElement?.querySelector('.oaks-empty')?.append(button);
+    }
   }
 
   /** Displays the dismissible top-left partial/lazy dataset notice banner. */
@@ -111,7 +119,7 @@ export class LifeLineViewport {
     onSetRoot: (personId: string) => void,
     outOfTreeLabel?: string,
   ): void {
-    if (!selectedPersonId || !layout) {
+    if (!selectedPersonId || selectedPersonId === currentRootId || !layout) {
       this.vp.setSelectionPill(null);
       return;
     }

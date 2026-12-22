@@ -60,6 +60,8 @@ export function buildStandaloneSvg(params: Omit<ExportLifeLineParams, 'format' |
 
   const safeW = Math.max(MIN_EXPORT_DIM, Math.ceil(width));
   const safeH = Math.max(MIN_EXPORT_DIM, Math.ceil(height));
+  offscreenSvg.setAttribute('role', 'img');
+  offscreenSvg.setAttribute('aria-label', params.messages.title);
   offscreenSvg.setAttribute('xmlns', SVG_NS);
   offscreenSvg.setAttribute('width', String(safeW));
   offscreenSvg.setAttribute('height', String(safeH));

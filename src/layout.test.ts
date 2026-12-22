@@ -179,6 +179,22 @@ describe('Date parsing and estimation', () => {
     const stanislaw = res.lifespans.get('I6')!;
     expect(stanislaw.startYear).toBe(1890);
     expect(stanislaw.endYear).toBe(1898);
+    expect(formatLifespanLabel(stanislaw, getMessages('en'))).toBe('1890–?');
+    const deathOnly = {
+      ...individuals.get('I6')!,
+      birth: undefined,
+      death: { date: { year: 1910, qualifier: 'after' as const } },
+    };
+    for (const person of [deathOnly, { ...deathOnly, death: undefined }]) {
+      const span = estimateSubgraphDates({
+        individuals: new Map([['I6', person]]),
+        families,
+        generations,
+        direction: 'ancestor',
+        estimateMissing: false,
+      }).lifespans.get('I6')!;
+      expect(formatLifespanLabel(span, getMessages('pl'))).toBe(person.death ? '?–po 1910' : '?–?');
+    }
   });
 });
 
@@ -347,3 +363,40 @@ describe('Life Line Chart layout engine', () => {
     expect(schemaPl.sections[0]?.title).toBe('Wykres');
   });
 });
+
+it.each([false, true])(
+  'expands a descendant even if displayed first as spouse (reverse=%s)',
+  (reverse) => {
+    const families = [
+      { id: 'R', husb: 'root', children: reverse ? ['B', 'A'] : ['A', 'B'] },
+      { id: 'AB', husb: 'A', wife: 'B', children: ['C'] },
+      { id: 'BX', husb: 'B', wife: 'X', children: ['D', 'root'] },
+      { id: 'XY', husb: 'X', wife: 'Y', children: ['Z'] },
+    ];
+    if (reverse) families.reverse();
+    const individuals = ['root', 'A', 'B', 'C', 'D', 'X', 'Y', 'Z'].map((id) => ({
+      ...createMultiGenFamily().individuals[0]!,
+      id,
+      famc: [],
+      fams: families.filter((f) => f.husb === id || f.wife === id).map((f) => f.id),
+    }));
+    const build = (generations: number) =>
+      buildLifeLineLayout({ individuals, families }, 'root', {
+        ...DEFAULT_SETTINGS,
+        chartType: 'descendant',
+        generations,
+        theme: 'light',
+      })!;
+    expect(
+      build(3)
+        .individuals.map((p) => p.id)
+        .sort(),
+    ).toEqual(['A', 'B', 'C', 'D', 'X', 'root']);
+    expect(
+      build(3)
+        .families.map((f) => f.id)
+        .sort(),
+    ).toEqual(['AB', 'BX', 'R']);
+    expect(build(2).individuals.map((p) => p.id)).not.toContain('D');
+  },
+);

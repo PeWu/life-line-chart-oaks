@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.2] - 2026-12-22
+
+- Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.
+- Preserve date qualifiers and placeholders, prevent spouse display from dropping descendant branches, guard exports and cancelled loads, decouple init readiness, strip interactive buttons in static SVG, and standardize Space/Enter keys.
+
 ## [0.1.1] - 2026-12-21
 
 ### Changed

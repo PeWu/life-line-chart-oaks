@@ -4,9 +4,21 @@
  */
 
 import type { SimpleDate, SimpleFamily, SimpleIndividual } from '@oaksjs/plugin';
+import { formatYear } from '@oaksjs/plugin/helpers';
 import type { LifeLineMessages } from './i18n.js';
 
+/** The timeline always has coordinates, even when the source has no date. */
+type Endpoint = { kind: 'recorded'; date: SimpleDate } | { kind: 'inferred' | 'placeholder' };
+function endpoint(date: SimpleDate | undefined, estimate: boolean): Endpoint {
+  if (date && (date.year !== undefined || date.raw?.trim())) return { kind: 'recorded', date };
+  return { kind: estimate ? 'inferred' : 'placeholder' };
+}
+export function uncertain(date?: SimpleDate): boolean {
+  return date?.year === undefined || !!date.end || (!!date.qualifier && date.qualifier !== 'exact');
+}
 export interface EstimatedLifespan {
+  birth: Endpoint;
+  death: Endpoint;
   startYear: number;
   endYear: number;
   birthYearKnown: number | null;
@@ -210,7 +222,7 @@ export function estimateSubgraphDates(params: {
     const sign = direction === 'ancestor' ? -1 : 1;
 
     let startYear: number;
-    let birthEstimated = birthKnown === null;
+    const birthEstimated = uncertain(ind.birth?.date);
 
     if (birthKnown !== null) {
       startYear = birthKnown;
@@ -223,7 +235,7 @@ export function estimateSubgraphDates(params: {
     }
 
     let endYear: number;
-    let deathEstimated = deathKnown === null;
+    const deathEstimated = uncertain(ind.death?.date);
     let stillAlive = false;
 
     if (deathKnown !== null) {
@@ -261,7 +273,6 @@ export function estimateSubgraphDates(params: {
       if (endYear <= startYear) {
         endYear = startYear + 1;
       }
-      deathEstimated = true;
     }
 
     if (birthKnown === null && !estBirth.has(id)) {
@@ -269,6 +280,8 @@ export function estimateSubgraphDates(params: {
     }
 
     lifespans.set(id, {
+      birth: endpoint(ind.birth?.date, estimateMissing),
+      death: endpoint(ind.death?.date, estimateMissing),
       startYear,
       endYear,
       birthYearKnown: birthKnown,
@@ -314,16 +327,12 @@ export function estimateSubgraphDates(params: {
 
 /** Formats a compact lifespan string like `1880–1952`, `~1880–1952`, or `1990–`. */
 export function formatLifespanLabel(span: EstimatedLifespan, messages: LifeLineMessages): string {
-  const bStr =
-    span.birthYearKnown !== null
-      ? String(Math.floor(span.birthYearKnown))
-      : `${messages.estimatedPrefix}${Math.floor(span.startYear)}`;
-  if (span.stillAlive && span.deathYearKnown === null) {
-    return `${bStr}–`;
+  function label(source: Endpoint, coordinate: number) {
+    if (source.kind === 'recorded') return formatYear(source.date, { locale: messages.locale });
+    if (source.kind === 'placeholder') return '?';
+    return `${messages.estimatedPrefix}${Math.floor(coordinate)}`;
   }
-  const dStr =
-    span.deathYearKnown !== null
-      ? String(Math.floor(span.deathYearKnown))
-      : `${messages.estimatedPrefix}${Math.floor(span.endYear)}`;
-  return `${bStr}–${dStr}`;
+  const death =
+    span.stillAlive && span.death.kind === 'inferred' ? '' : label(span.death, span.endYear);
+  return `${label(span.birth, span.startYear)}–${death}`;
 }

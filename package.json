@@ -1,6 +1,6 @@
 {
   "name": "life-line-chart-oaks",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -18,11 +18,11 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@oaksjs/plugin": "^0.1.6",
+    "@oaksjs/plugin": "^0.1.9",
     "jspdf": "^4.2.0"
   },
   "devDependencies": {
-    "@oaksjs/devtools": "^0.3.2",
+    "@oaksjs/devtools": "^0.3.4",
     "jsdom": "^26.1.0",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3",

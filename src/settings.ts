@@ -167,6 +167,7 @@ export function buildSettingsSchema(locale?: string): SettingsSchema {
             key: 'estimateMissingDates',
             type: 'boolean',
             label: m.estimateMissingDates,
+            description: m.estimateHelp,
             default: DEFAULT_SETTINGS.estimateMissingDates,
           },
         ],

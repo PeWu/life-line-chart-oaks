@@ -22,7 +22,6 @@ import {
   autoMountPlugin,
   createRenderController,
   injectStyle,
-  isCancelledError,
   isPartialSubgraph,
 } from '@oaksjs/plugin/helpers';
 import { exportLifeLineChart } from './export.js';
@@ -65,11 +64,11 @@ export class LifeLineChartController {
   }
 
   /** Injects styles, builds the viewport shell, and loads the initial chart. */
-  async mount(): Promise<void> {
+  mount(): void {
     applyOaksTheme(this.theme);
     this.styleEl = injectStyle(stylesCss, 'life-line-chart-styles');
     this.viewport = new LifeLineViewport(this.messages, this.theme);
-    await this.loadData();
+    void this.loadData();
   }
 
   /** Changes the root person and reloads data (skipping duplicate fetches). */
@@ -140,7 +139,7 @@ export class LifeLineChartController {
     } else if (this.viewState === 'not-found') {
       this.viewport.showEmpty(this.messages.emptyNotFound);
     } else if (this.viewState === 'error') {
-      this.viewport.showEmpty(this.messages.loadError);
+      this.viewport.showEmpty(this.messages.loadError, () => void this.loadData());
     } else if (this.lastLayout) {
       this.redrawSvg(false);
     }
@@ -188,10 +187,13 @@ export class LifeLineChartController {
       return;
     }
 
-    if (!this.lastLayout) {
-      this.viewState = 'loading';
-      this.viewport.showEmpty(this.messages.loading);
-    }
+    // Invalidate the snapshot before any export or cosmetic redraw can see the new root.
+    this.lastData = null;
+    this.lastLayout = null;
+    this.isPartialDataset = false;
+    this.viewport.hideNotice();
+    this.viewState = 'loading';
+    this.viewport.showEmpty(this.messages.loading);
 
     try {
       const genParam = Math.max(1, this.settings.generations - 1);
@@ -216,14 +218,14 @@ export class LifeLineChartController {
         this.viewport.hideNotice();
       }
       this.rebuildFromData(true);
-    } catch (err) {
-      if (isCancelledError(err) || !isCurrent() || this.destroyed) return;
+    } catch {
+      if (!isCurrent() || this.destroyed) return;
       this.lastData = null;
       this.lastLayout = null;
       this.isPartialDataset = false;
       this.viewState = 'error';
       this.viewport.hideNotice();
-      this.viewport.showEmpty(this.messages.loadError);
+      this.viewport.showEmpty(this.messages.loadError, () => void this.loadData());
     }
   }
 
@@ -323,20 +325,20 @@ export function createLifeLineChartPluginCallbacks(): OaksPluginCallbacks<'simpl
   return {
     async onInit(init, ctx) {
       controller = new LifeLineChartController(init, ctx);
-      await controller.mount();
+      controller.mount();
       return {
         settingsSchema: buildSettingsSchema(init.locale),
         supportedExports: ['svg', 'png', 'pdf', 'print-html'],
       };
     },
     async onRootPersonChange(personId) {
-      await controller?.setRoot(personId);
+      void controller?.setRoot(personId);
     },
     onSelectedPersonChange(personId) {
       controller?.setSelected(personId);
     },
     async onSettingsChange(settings) {
-      await controller?.updateSettings(settings);
+      void controller?.updateSettings(settings);
     },
     onThemeChange(theme) {
       controller?.setTheme(theme);

@@ -11,10 +11,16 @@
  * - Computes marriage connectors and parent–child links.
  */
 
-import type { SimpleData, SimpleFamily, SimpleIndividual, ThemeMode } from '@oaksjs/plugin';
+import type {
+  SimpleDate,
+  SimpleData,
+  SimpleFamily,
+  SimpleIndividual,
+  ThemeMode,
+} from '@oaksjs/plugin';
 import { indexSimpleData } from '@oaksjs/plugin/helpers';
 import { resolveLifelineColor } from './colors.js';
-import { estimateSubgraphDates, type EstimatedLifespan } from './dates.js';
+import { uncertain, estimateSubgraphDates, type EstimatedLifespan } from './dates.js';
 import type { ChartOrientation, ChartType, ColorScheme } from './settings.js';
 
 export interface LayoutIndividual {
@@ -34,6 +40,7 @@ export interface LayoutFamily {
   wifeId?: string;
   childrenIds: string[];
   marriageYear: number;
+  marriageDate?: SimpleDate;
   marriageEstimated: boolean;
   anchorLane: number;
 }
@@ -162,9 +169,12 @@ function collectDescendants(
     { id: rootId, gen: 0, branch: 'root' },
   ];
 
+  // Displaying a spouse must not consume their independent descendant path.
+  const expanded = new Set<string>();
   while (queue.length > 0) {
     const { id, gen, branch } = queue.shift()!;
-    if (individuals.has(id)) continue;
+    if (expanded.has(id)) continue;
+    expanded.add(id);
     const ind = peopleById.get(id);
     if (!ind) continue;
 
@@ -187,7 +197,7 @@ function collectDescendants(
       }
 
       for (const cid of fam.children) {
-        if (peopleById.has(cid) && !individuals.has(cid)) {
+        if (peopleById.has(cid) && !expanded.has(cid)) {
           const nextBranch = gen === 0 ? `branch-${cid}` : branch;
           queue.push({ id: cid, gen: gen + 1, branch: nextBranch });
         }
@@ -499,7 +509,8 @@ export function buildLifeLineLayout(
       wifeId: wifeLane !== undefined ? fam.wife : undefined,
       childrenIds: visibleChildren,
       marriageYear: m.year,
-      marriageEstimated: m.estimated,
+      marriageDate: fam.marriage?.date,
+      marriageEstimated: m.estimated || uncertain(fam.marriage?.date),
       anchorLane,
     });
   }

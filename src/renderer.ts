@@ -6,6 +6,7 @@
 
 import type { SimpleIndividual, ThemeMode } from '@oaksjs/plugin';
 import { getThemePalette } from './colors.js';
+import { formatYear } from '@oaksjs/plugin/helpers';
 import { formatLifespanLabel } from './dates.js';
 import type { LifeLineMessages } from './i18n.js';
 import {
@@ -247,7 +248,8 @@ export function renderLifeLineChart(
           }),
         );
 
-        if (!fam.marriageEstimated) {
+        const marriageLabel = formatYear(fam.marriageDate, { locale: options.messages.locale });
+        if (marriageLabel) {
           const mText = createSvgEl('text', {
             x: isVertical ? mx : mx + 6,
             y: isVertical ? my - 7 : my - 6,
@@ -259,7 +261,7 @@ export function renderLifeLineChart(
             stroke: options.forExport ? '#ffffff' : palette.labelHalo,
             'stroke-width': 3,
           });
-          mText.textContent = `${options.messages.marriagePrefix}${Math.floor(fam.marriageYear)}`;
+          mText.textContent = `${options.messages.marriagePrefix}${marriageLabel}`;
           connGroup.append(mText);
         }
       }
@@ -316,9 +318,9 @@ export function renderLifeLineChart(
     const personGroup = createSvgEl('g', {
       class: `llc-person${isSelected ? ' is-selected' : ''}${ind.isRoot ? ' is-root' : ''}`,
       'data-person-id': ind.id,
-      role: 'button',
-      tabindex: '0',
-      'aria-pressed': isSelected ? 'true' : 'false',
+      ...(options.forExport
+        ? {}
+        : { role: 'button', tabindex: '0', 'aria-pressed': isSelected ? 'true' : 'false' }),
       'aria-label': `${name}, ${datesStr} (${genStr})`,
     });
 
@@ -461,7 +463,8 @@ export function renderLifeLineChart(
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
           e.stopPropagation();
-          callbacks.onFocusPerson?.(ind.id);
+          if (e.key === 'Enter') callbacks.onFocusPerson?.(ind.id);
+          else callbacks.onSelectPerson?.(ind.id);
         }
       });
     }
@@ -470,7 +473,11 @@ export function renderLifeLineChart(
 
     // 4. Non-overlapping label placement
     const shortName = truncateLabel(name, isVertical ? 18 : 26);
-    const estTextW = Math.max(44, shortName.length * 6.4);
+    const estTextW = Math.max(
+      44,
+      shortName.length * 6.4,
+      options.showDates ? datesStr.length * 5.8 : 0,
+    );
     const labelH = options.showDates ? 26 : 14;
 
     let labelX: number;
