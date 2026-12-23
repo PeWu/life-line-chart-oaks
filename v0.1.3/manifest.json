@@ -1,0 +1,70 @@
+{
+  "id": "life-line-chart-oaks",
+  "title": "Life Line Chart",
+  "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
+  "locales": {
+    "pl": {
+      "title": "Wykres linii życia",
+      "description": "Chronologiczny wykres przodków i potomków inspirowany dodatkiem Gramps LifeLineChartView: osie czasu dla każdego życia, połączenia małżeńskie i rodzicielskie, szacowanie brakujących dat oraz eksport do SVG, PNG, PDF i druku.",
+      "readme": "# Wykres linii życia\n\nChronologiczny wykres genealogiczny inspirowany dodatkiem **LifeLineChartView** z programu Gramps oraz biblioteką `life_line_chart`. Każda osoba jest przedstawiona jako linia życia umieszczona na wspólnej osi lat, dzięki czemu od razu widać nakładanie się pokoleń, długość życia, małżeństwa oraz gałęzie rodziny.\n\n## Funkcje\n\n- **Tryb przodków i potomków:** Przełączaj między wykresem przodków a wykresem potomków wybranej osoby głównej.\n- **Prawdziwa oś czasu:** Linie życia są dokładnie wyrównane do lat kalendarzowych z automatyczną siatką i etykietami.\n- **Szacowanie brakujących dat:** Brakujące daty urodzenia, ślubu i śmierci są szacowane na podstawie danych rodziny (ślubu rodziców, urodzin dzieci lub typowej długości życia) i oznaczane przerywanym zakończeniem.\n- **5 schematów kolorów:** Kolorowanie unikalne dla osoby, według nazwiska, pokolenia, gałęzi rodziny lub płci.\n- **Elastyczny układ:** Orientacja pionowa (klasyczny układ Gramps) lub pozioma, odwracanie osi czasu oraz kompaktowe upakowanie ścieżek.\n- **Interaktywna nawigacja:** Pojedyncze kliknięcie zaznacza osobę; podwójne kliknięcie, klawisz `Enter` lub przycisk **Ustaw jako osobę główną** zmienia osobę główną wykresu.\n- **Eksport:** Zapis do SVG, PNG, PDF oraz wersji do druku (HTML)."
+    }
+  },
+  "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
+  "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": [
+    "simple"
+  ],
+  "capabilities": {
+    "queries": [
+      "getAncestors",
+      "getDescendants"
+    ],
+    "requiresCompleteDataset": false
+  },
+  "version": "0.1.3",
+  "license": "MIT",
+  "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "readme": "# Life Line Chart\n\nA time-scaled genealogical chart inspired by the Gramps **LifeLineChartView** addon and the `life_line_chart` layout library. Each person is drawn as a chronological lifespan bar positioned on a shared calendar timeline, making it easy to see overlapping generations, lifespans, marriages, and family branches at a glance.\n\n## Features\n\n- **Ancestor & descendant modes:** Switch between tracing ancestors backward in time and tracing descendants forward from the root person.\n- **Real chronological axis:** Lifespans align to calendar years with automatic gridlines and year labels.\n- **Smart date estimation:** Missing birth, marriage, and death dates are estimated from family context (parents' marriage, children's births, or expected lifespan) and styled with dashed/faded ends.\n- **5 color schemes:** Color lifelines uniquely per person, by surname, by generation, by family branch, or by sex.\n- **Flexible layout:** Choose vertical (classic Gramps top-to-bottom timeline) or horizontal (left-to-right) orientation, reverse the time axis, or toggle compact lane packing.\n- **Interactive navigation:** Single-click a person to select and inspect them; double-click, press `Enter`, or click **Show chart for this person** to re-root the chart.\n- **Exports:** Export clean light-paper SVG, PNG, PDF, or printable HTML.",
+  "changelog": [
+    {
+      "version": "0.1.3",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.",
+        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Preserve date qualifiers and placeholders, prevent spouse display from dropping descendant branches, guard exports and cancelled loads, decouple init readiness, strip interactive buttons in static SVG, and standardize Space/Enter keys."
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Make horizontal orientation the default layout for the Life Line Chart."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Initial OAKS v1 release of the Life Line Chart plugin inspired by Gramps `LifeLineChartView` and `life_line_chart`.",
+        "Time-scaled Ancestor and Descendant chart modes with chronological year gridlines, marriage connections, and parent–child links.",
+        "Multi-pass date estimation for missing birth, death, and marriage dates with visual distinction for estimated spans.",
+        "Configurable generation depth, 5 color schemes (unique, surname, generation, family, sex), vertical/horizontal orientation, axis flipping, and compact lane packing.",
+        "Full OAKS v1 support: light and dark themes, English and Polish localization, pan/zoom viewport, selection pill with re-rooting, partial-dataset notice, and SVG, PNG, PDF, and print exports."
+      ]
+    }
+  ],
+  "releaseDate": "2026-12-23",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.3/plugin.js",
+  "sha256": "c159a5a8e3b33719dff44ea261e8bc35da9d415c2d65bd2fb90ed225e4ea3f9e"
+}
