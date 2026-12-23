@@ -48,14 +48,24 @@ body,
   filter: brightness(1.14);
 }
 
+.llc-person:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .llc-person:focus-visible {
   outline: 2px solid var(--oaks-accent, #2563eb);
   outline-offset: 2px;
 }
 
 .llc-selection-ring {
-  stroke: var(--oaks-accent, #2563eb);
+  stroke: var(--oaks-selection, #0f172a);
+  filter: var(--oaks-selection-shadow, drop-shadow(0 0 4px rgba(15, 23, 42, 0.48)));
   pointer-events: none;
+}
+
+[data-theme='dark'] .llc-selection-ring {
+  stroke: var(--oaks-selection, #f8fafc);
+  filter: var(--oaks-selection-shadow, drop-shadow(0 0 5px rgba(248, 250, 252, 0.55)));
 }
 
 [data-theme='dark'] .oaks-pill-btn:hover {
