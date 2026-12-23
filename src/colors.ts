@@ -33,7 +33,7 @@ const LIGHT_PALETTE: ThemePalette = {
   marriageStroke: '#475569',
   marriageFill: '#ffffff',
   rootRing: '#0f172a',
-  selectionStroke: '#2563eb',
+  selectionStroke: '#0f172a',
 };
 
 const DARK_PALETTE: ThemePalette = {
@@ -48,7 +48,7 @@ const DARK_PALETTE: ThemePalette = {
   marriageStroke: '#cbd5e1',
   marriageFill: '#0f172a',
   rootRing: '#f8fafc',
-  selectionStroke: '#60a5fa',
+  selectionStroke: '#f8fafc',
 };
 
 export function getThemePalette(theme: ThemeMode): ThemePalette {

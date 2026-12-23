@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.3] - 2026-12-23
+
+- Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.
+- Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.
+- Upgrade to @oaksjs/plugin 0.1.10.
+
 ## [0.1.2] - 2026-12-22
 
 - Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.
