@@ -1,0 +1,143 @@
+{
+  "id": "life-line-chart-oaks",
+  "title": "Life Line Chart",
+  "description": "Time-scaled genealogical ancestor and descendant chart inspired by Gramps LifeLineChartView, placing individual lifespans on a chronological axis with marriage and parent–child links, date estimation, and SVG, PNG, PDF, and print exports.",
+  "locales": {
+    "bg": {
+      "title": "Диаграма на линиите на живота",
+      "description": "Хронологична генеалогична диаграма на предци и потомци, вдъхновена от Gramps LifeLineChartView, която разполага жизнения път на всеки човек по ос на времето с връзки за брак и родители–деца, оценяване на дати и експорт в SVG, PNG, PDF и за печат.",
+      "readme": "Хронологична генеалогична диаграма, вдъхновена от добавката **LifeLineChartView** за Gramps и библиотеката за подреждане `life_line_chart`. Всяко лице е изобразено като хронологична лента на живота върху обща календарна ос, което улеснява с един поглед да се видят припокриващите се поколения, продължителността на живота, браковете и семейните клонове.\n\n### Основни възможности\n\n- **Режим на предци и потомци:** Превключвайте между проследяване на предците назад във времето и на потомците напред от основното лице.\n- **Истинска хронологична ос:** Линиите на живота се подравняват по календарни години с автоматични линии на мрежата и етикети за годините.\n- **Интелигентно оценяване на дати:** Липсващите дати на раждане, брак и смърт се оценяват от семейния контекст (брака на родителите, ражданията на децата или очакваната продължителност на живота) и се показват с прекъснати или избледнели краища.\n- **5 цветови схеми:** Оцветявайте линиите на живота уникално за всяко лице, по фамилно име, по поколение, по семеен клон или по пол.\n- **Гъвкаво подреждане:** Изберете вертикална (класическата ос на Gramps отгоре надолу) или хоризонтална (отляво надясно) ориентация, обърнете оста на времето или включете компактно подреждане на редовете.\n- **Експорт:** Експортирайте чисти файлове на светъл фон в **SVG**, **PNG**, **PDF** или HTML за печат."
+    },
+    "cs": {
+      "title": "Graf linií života",
+      "description": "Časově škálovaný genealogický graf předků a potomků inspirovaný doplňkem Gramps LifeLineChartView: jednotlivé životy na chronologické ose s manželskými a rodičovskými vazbami, odhadem dat a exportem do SVG, PNG, PDF a k tisku.",
+      "readme": "Časově škálovaný genealogický graf inspirovaný doplňkem **LifeLineChartView** pro Gramps a knihovnou pro rozvržení `life_line_chart`. Každá osoba je vykreslena jako chronologický pruh délky života na společné kalendářní ose, takže lze na první pohled vidět překrývající se generace, délky života, sňatky a rodinné větve.\n\n### Hlavní funkce\n\n- **Režimy předků a potomků:** Přepínejte mezi sledováním předků zpět v čase a sledováním potomků kupředu od výchozí osoby.\n- **Skutečná chronologická osa:** Linie života jsou zarovnány podle kalendářních let s automatickou mřížkou a popisky roků.\n- **Chytrý odhad dat:** Chybějící data narození, sňatku a úmrtí se odhadují z rodinného kontextu (sňatek rodičů, narození dětí nebo očekávaná délka života) a jsou zobrazena s přerušovanými nebo zesvětlenými konci.\n- **5 barevných schémat:** Obarvěte linie života jedinečně pro každou osobu, podle příjmení, generace, rodinné větve nebo pohlaví.\n- **Flexibilní rozvržení:** Zvolte svislou (klasická časová osa Gramps shora dolů) nebo vodorovnou (zleva doprava) orientaci, obraťte časovou osu nebo zapněte kompaktní řazení pruhů.\n- **Export:** Exportujte přehledný **SVG**, **PNG**, **PDF** na světlém pozadí nebo HTML připravené k tisku."
+    },
+    "de": {
+      "title": "Lebenslinien-Diagramm",
+      "description": "Zeitskaliertes genealogisches Vorfahren- und Nachfahrendiagramm, inspiriert von Gramps LifeLineChartView: Lebensspannen auf einer chronologischen Achse mit Ehe- und Eltern-Kind-Verbindungen, Datumsschätzung sowie Export als SVG, PNG, PDF und Druckansicht.",
+      "readme": "Ein zeitskaliertes genealogisches Diagramm, inspiriert vom Gramps-Addon **LifeLineChartView** und der Layout-Bibliothek `life_line_chart`. Jede Person wird als chronologischer Lebensbalken auf einer gemeinsamen Kalender-Zeitachse dargestellt, sodass sich überlappende Generationen, Lebensspannen, Ehen und Familienzweige auf einen Blick erkennen lassen.\n\n### Highlights\n\n- **Vorfahren- und Nachfahrenmodus:** Wechseln Sie zwischen der Rückverfolgung der Vorfahren und der Verfolgung der Nachfahren ausgehend von der Ausgangsperson.\n- **Echte chronologische Achse:** Lebensspannen richten sich exakt an Kalenderjahren mit automatischen Gitternetzlinien und Jahresbeschriftungen aus.\n- **Intelligente Datumsschätzung:** Fehlende Geburts-, Heirats- und Sterbedaten werden aus dem Familienkontext geschätzt (Ehe der Eltern, Geburten der Kinder oder erwartete Lebensspanne) und mit gestrichelten oder abgeschwächten Enden dargestellt.\n- **5 Farbschemata:** Färben Sie Lebenslinien eindeutig pro Person, nach Nachname, Generation, Familienzweig oder Geschlecht ein.\n- **Flexibles Layout:** Wählen Sie eine vertikale (klassische Gramps-Zeitachse von oben nach unten) oder horizontale (von links nach rechts) Ausrichtung, kehren Sie die Zeitachse um oder aktivieren Sie eine kompakte Spurenanordnung.\n- **Exporte:** Exportieren Sie saubere Dateien auf hellem Papier als **SVG**, **PNG**, **PDF** oder druckbares HTML."
+    },
+    "es": {
+      "title": "Gráfico de líneas de vida",
+      "description": "Gráfico genealógico a escala temporal de antepasados y descendientes inspirado en Gramps LifeLineChartView, que sitúa cada vida en un eje cronológico con enlaces de matrimonio y de padres e hijos, estimación de fechas y exportación a SVG, PNG, PDF e impresión.",
+      "readme": "Un gráfico genealógico a escala temporal inspirado en el complemento **LifeLineChartView** de Gramps y la biblioteca de diseño `life_line_chart`. Cada persona se dibuja como una barra cronológica de vida situada sobre una línea temporal común, lo que permite ver de un vistazo las generaciones superpuestas, las duraciones de vida, los matrimonios y las ramas familiares.\n\n### Aspectos destacados\n\n- **Modos de antepasados y descendientes:** Alterna entre rastrear antepasados hacia atrás en el tiempo y descendientes hacia adelante a partir de la persona raíz.\n- **Eje cronológico real:** Las líneas de vida se alinean con años calendario mediante cuadrículas y etiquetas de años automáticas.\n- **Estimación inteligente de fechas:** Las fechas faltantes de nacimiento, matrimonio y defunción se estiman según el contexto familiar (matrimonio de los padres, nacimientos de los hijos o esperanza de vida) y se muestran con extremos discontinuos o atenuados.\n- **5 esquemas de colores:** Colorea cada línea de vida de forma única por persona, por apellido, por generación, por rama familiar o por sexo.\n- **Diseño flexible:** Elige orientación vertical (línea temporal clásica de Gramps de arriba abajo) u horizontal (de izquierda a derecha), invierte el eje temporal o activa el empaquetado compacto de carriles.\n- **Exportación:** Exporta archivos limpios sobre fondo claro en **SVG**, **PNG**, **PDF** o HTML imprimible."
+    },
+    "fi": {
+      "title": "Elämänviivakaavio",
+      "description": "Aikaskaalattu sukututkimuksen esivanhempi- ja jälkeläiskaavio, joka on saanut innoituksensa Gramps LifeLineChartView -lisäosasta: elinkaaret kronologisella akselilla, avioliitto- ja vanhempi–lapsi-yhteydet, päivämäärien arviointi sekä SVG-, PNG-, PDF- ja tulostusvienti.",
+      "readme": "Aikaskaalattu sukututkimuskaavio, joka on saanut innoituksensa Grampsin **LifeLineChartView**-lisäosasta ja `life_line_chart`-asettelukirjastosta. Jokainen henkilö piirretään kronologisena elinkaaripalkkina yhteiselle kalenteriaikajanalle, jolloin päällekkäiset sukupolvet, eliniät, avioliitot ja sukuhaarat on helppo hahmottaa yhdellä silmäyksellä.\n\n### Keskeiset ominaisuudet\n\n- **Esivanhempi- ja jälkeläistilat:** Vaihda esivanhempien tarkastelusta ajassa taaksepäin jälkeläisten seuraamiseen eteenpäin lähtöhenkilöstä.\n- **Todellinen kronologinen akseli:** Elämänviivat asettuvat kalenterivuosille automaattisen ruudukon ja vuositunnisteiden kanssa.\n- **Älykäs päivämäärien arviointi:** Puuttuvat syntymä-, avioliitto- ja kuolinpäivämäärät arvioidaan perhetiedoista (vanhempien avioliitto, lasten syntymät tai oletettu elinikä) ja merkitään katkoviivoitetuin tai haalennetuin päin.\n- **5 väriteemaa:** Väritä elämänviivat yksilöllisesti henkilöittäin, sukunimen, sukupolven, sukuhaaran tai sukupuolen mukaan.\n- **Joustava asettelu:** Valitse pystysuunta (perinteinen Gramps-aikajana ylhäältä alas) tai vaakasuunta (vasemmalta oikealle), käännä aikajana tai ota käyttöön tiivis riviensijoittelu.\n- **Vienti:** Vie selkeitä vaaleapohjaisia **SVG**-, **PNG**- ja **PDF**-tiedostoja tai tulostettavaa HTML-muotoa."
+    },
+    "fr": {
+      "title": "Graphique des lignes de vie",
+      "description": "Graphique généalogique à échelle temporelle des ancêtres et descendants inspiré de Gramps LifeLineChartView, plaçant chaque vie sur un axe chronologique avec liens de mariage et parents–enfants, estimation des dates et exports SVG, PNG, PDF et imprimable.",
+      "readme": "Un graphique généalogique à échelle temporelle inspiré du greffon **LifeLineChartView** de Gramps et de la bibliothèque de mise en page `life_line_chart`. Chaque personne est représentée par une barre chronologique de durée de vie placée sur une frise calendaire commune, ce qui permet de visualiser d'un coup d'œil les générations qui se chevauchent, les durées de vie, les mariages et les branches familiales.\n\n### Points forts\n\n- **Modes ancêtres et descendants :** Basculez entre le suivi des ancêtres en remontant le temps et celui des descendants à partir de la personne racine.\n- **Véritable axe chronologique :** Les lignes de vie s'alignent sur les années civiles avec un quadrillage et des étiquettes d'années automatiques.\n- **Estimation intelligente des dates :** Les dates manquantes de naissance, de mariage et de décès sont estimées à partir du contexte familial (mariage des parents, naissance des enfants ou espérance de vie) et affichées avec des extrémités en pointillés ou estompées.\n- **5 palettes de couleurs :** Colorez chaque ligne de vie de manière unique par personne, par nom de famille, par génération, par branche familiale ou par sexe.\n- **Disposition flexible :** Choisissez une orientation verticale (frise classique de Gramps de haut en bas) ou horizontale (de gauche à droite), inversez l'axe temporel ou activez le regroupement compact des voies.\n- **Exports :** Exportez des fichiers nets sur fond clair en **SVG**, **PNG**, **PDF** ou HTML imprimable."
+    },
+    "hu": {
+      "title": "Életvonal-diagram",
+      "description": "Időskálás genealógiai ős- és leszármazott-diagram a Gramps LifeLineChartView ihletésére: egyéni élettartamok időrendi tengelyen, házassági és szülő–gyermek kapcsolatokkal, dátumbecsléssel, valamint SVG-, PNG-, PDF- és nyomtatási exporttal.",
+      "readme": "Időskálás genealógiai diagram, amelyet a Gramps **LifeLineChartView** kiegészítője és a `life_line_chart` elrendezési könyvtár ihletett. Minden személy egy közös naptári idővonalon elhelyezett, időrendi élettartam-sávként jelenik meg, így egyetlen pillantással átláthatók az egymást átfedő generációk, az élettartamok, a házasságok és a családi ágak.\n\n### Főbb jellemzők\n\n- **Ős- és leszármazott-mód:** Váltson az ősök időben visszafelé történő követése és a leszármazottak gyökérszemélytől induló előrefelé követése között.\n- **Valódi időrendi tengely:** Az életvonalak naptári évekhez igazodnak automatikus rácsvonalakkal és évszámcímkékkel.\n- **Intelligens dátumbecslés:** A hiányzó születési, házassági és halálozási dátumokat a családi összefüggések alapján becsüli meg (szülők házassága, gyermekek születése vagy várható élettartam), és szaggatott vagy halványított végekkel jelöli.\n- **5 színséma:** Színezze az életvonalakat egyedileg személyenként, vezetéknév, generáció, családi ág vagy nem szerint.\n- **Rugalmas elrendezés:** Válasszon függőleges (klasszikus Gramps-idővonal fentről lefelé) vagy vízszintes (balról jobbra) tájolást, fordítsa meg az időtengelyt, vagy kapcsolja be a kompakt sávtömörítést.\n- **Exportálás:** Exportáljon tiszta, világos papír hátterű **SVG**, **PNG**, **PDF** vagy nyomtatható HTML formátumba."
+    },
+    "it": {
+      "title": "Grafico delle linee di vita",
+      "description": "Grafico genealogico in scala temporale di antenati e discendenti ispirato a Gramps LifeLineChartView, che dispone le vite su un asse cronologico con legami di matrimonio e genitori–figli, stima delle date ed esportazione in SVG, PNG, PDF e stampa.",
+      "readme": "Un grafico genealogico in scala temporale ispirato al componente aggiuntivo **LifeLineChartView** di Gramps e alla libreria di layout `life_line_chart`. Ogni persona è disegnata come una barra cronologica di durata della vita posizionata su una linea temporale condivisa, rendendo immediata la lettura di generazioni sovrapposte, durate di vita, matrimoni e rami familiari.\n\n### Caratteristiche principali\n\n- **Modalità antenati e discendenti:** Passa dal tracciamento degli antenati indietro nel tempo a quello dei discendenti in avanti a partire dalla persona radice.\n- **Vero asse cronologico:** Le linee di vita si allineano agli anni solari con griglie ed etichette degli anni automatiche.\n- **Stima intelligente delle date:** Le date mancanti di nascita, matrimonio e morte vengono stimate dal contesto familiare (matrimonio dei genitori, nascita dei figli o aspettativa di vita) e mostrate con estremità tratteggiate o sfumate.\n- **5 schemi di colori:** Colora le linee di vita in modo univoco per persona, per cognome, per generazione, per ramo familiare o per sesso.\n- **Layout flessibile:** Scegli l'orientamento verticale (classica linea temporale di Gramps dall'alto verso il basso) o orizzontale (da sinistra a destra), inverti l'asse temporale o attiva la disposizione compatta delle corsie.\n- **Esportazioni:** Esporta file puliti su sfondo chiaro in **SVG**, **PNG**, **PDF** o HTML stampabile."
+    },
+    "nl": {
+      "title": "Levenslijndiagram",
+      "description": "Op tijd geschaald genealogisch voorouder- en nakomelingendiagram, geïnspireerd door Gramps LifeLineChartView: individuele levenslopen op een chronologische as met huwelijks- en ouder-kindverbindingen, datumschatting en export naar SVG, PNG, PDF en drukwerk.",
+      "readme": "Een op tijd geschaald genealogisch diagram, geïnspireerd door de Gramps-uitbreiding **LifeLineChartView** en de indelingsbibliotheek `life_line_chart`. Elke persoon wordt weergegeven als een chronologische levensbalk op een gedeelde kalendertijdlijn, zodat overlappende generaties, levenslopen, huwelijken en familietakken in één oogopslag zichtbaar zijn.\n\n### Belangrijkste functies\n\n- **Voorouder- en nakomelingenmodus:** Schakel tussen het terugvolgen van voorouders in de tijd en het vooruitvolgen van nakomelingen vanaf de startpersoon.\n- **Echte chronologische as:** Levenslijnen sluiten aan op kalenderjaren met automatische rasterlijnen en jaarlabels.\n- **Slimme datumschatting:** Ontbrekende geboorte-, huwelijks- en overlijdensdatums worden geschat op basis van de familiecontext (huwelijk van ouders, geboorten van kinderen of verwachte levensduur) en weergegeven met onderbroken of vervaagde uiteinden.\n- **5 kleurenschema's:** Kleur levenslijnen uniek per persoon, op achternaam, generatie, familietak of geslacht.\n- **Flexibele indeling:** Kies een verticale (klassieke Gramps-tijdlijn van boven naar beneden) of horizontale (van links naar rechts) richting, keer de tijdas om of schakel compacte rij-indeling in.\n- **Exporteren:** Exporteer nette bestanden op lichte achtergrond als **SVG**, **PNG**, **PDF** of afdrukbare HTML."
+    },
+    "pl": {
+      "title": "Wykres linii życia",
+      "description": "Chronologiczny wykres przodków i potomków inspirowany dodatkiem Gramps LifeLineChartView: osie czasu dla każdego życia, połączenia małżeńskie i rodzicielskie, szacowanie brakujących dat oraz eksport do SVG, PNG, PDF i druku.",
+      "readme": "Chronologiczny wykres genealogiczny inspirowany dodatkiem **LifeLineChartView** z programu Gramps oraz biblioteką `life_line_chart`. Każda osoba jest przedstawiona jako linia życia umieszczona na wspólnej osi lat, dzięki czemu od razu widać nakładanie się pokoleń, długość życia, małżeństwa oraz gałęzie rodziny.\n\n### Najważniejsze funkcje\n\n- **Tryb przodków i potomków:** Przełączaj między wykresem przodków a wykresem potomków wybranej osoby głównej.\n- **Prawdziwa oś czasu:** Linie życia są dokładnie wyrównane do lat kalendarzowych z automatyczną siatką i etykietami.\n- **Szacowanie brakujących dat:** Brakujące daty urodzenia, ślubu i śmierci są szacowane na podstawie danych rodziny (ślubu rodziców, urodzin dzieci lub typowej długości życia) i oznaczane przerywanym zakończeniem.\n- **5 schematów kolorów:** Kolorowanie unikalne dla osoby, według nazwiska, pokolenia, gałęzi rodziny lub płci.\n- **Elastyczny układ:** Orientacja pionowa (klasyczny układ Gramps) lub pozioma, odwracanie osi czasu oraz kompaktowe upakowanie ścieżek.\n- **Eksport:** Zapis do **SVG**, **PNG**, **PDF** oraz wersji do druku (HTML)."
+    },
+    "pt": {
+      "title": "Gráfico de linhas de vida",
+      "description": "Gráfico genealógico em escala temporal de antepassados e descendentes inspirado no Gramps LifeLineChartView, posicionando cada vida em um eixo cronológico com ligações de casamento e pais–filhos, estimativa de datas e exportação para SVG, PNG, PDF e impressão.",
+      "readme": "Um gráfico genealógico em escala temporal inspirado no complemento **LifeLineChartView** do Gramps e na biblioteca de layout `life_line_chart`. Cada pessoa é desenhada como uma barra cronológica de tempo de vida posicionada em uma linha do tempo compartilhada, facilitando ver rapidamente gerações sobrepostas, durações de vida, casamentos e ramos familiares.\n\n### Destaques\n\n- **Modos de antepassados e descendentes:** Alterne entre acompanhar antepassados para trás no tempo e descendentes para frente a partir da pessoa raiz.\n- **Eixo cronológico real:** As linhas de vida se alinham aos anos do calendário com linhas de grade e rótulos de ano automáticos.\n- **Estimativa inteligente de datas:** Datas ausentes de nascimento, casamento e óbito são estimadas a partir do contexto familiar (casamento dos pais, nascimento dos filhos ou expectativa de vida) e exibidas com extremidades tracejadas ou suavizadas.\n- **5 esquemas de cores:** Colora as linhas de vida de forma única por pessoa, por sobrenome, por geração, por ramo familiar ou por sexo.\n- **Layout flexível:** Escolha orientação vertical (linha do tempo clássica do Gramps de cima para baixo) ou horizontal (da esquerda para a direita), inverta o eixo do tempo ou ative o agrupamento compacto de faixas.\n- **Exportações:** Exporte arquivos limpos em fundo claro nos formatos **SVG**, **PNG**, **PDF** ou HTML para impressão."
+    },
+    "ru": {
+      "title": "Диаграмма линий жизни",
+      "description": "Хронологическая генеалогическая диаграмма предков и потомков, вдохновлённая Gramps LifeLineChartView: продолжительность жизни на оси времени, связи браков и родителей с детьми, оценка дат и экспорт в SVG, PNG, PDF и для печати.",
+      "readme": "Хронологическая генеалогическая диаграмма, вдохновлённая дополнением **LifeLineChartView** для Gramps и библиотекой компоновки `life_line_chart`. Каждый человек отображается как хронологическая полоса продолжительности жизни на общей календарной шкале, что позволяет с первого взгляда увидеть пересекающиеся поколения, продолжительность жизни, браки и ветви семьи.\n\n### Основные возможности\n\n- **Режимы предков и потомков:** Переключайтесь между просмотром предков вглубь веков и потомков вперёд от корневого человека.\n- **Реальная хронологическая ось:** Линии жизни выровнены по календарным годам с автоматической сеткой и подписями лет.\n- **Умная оценка дат:** Пропущенные даты рождения, брака и смерти оцениваются по семейному контексту (брак родителей, рождение детей или ожидаемая продолжительность жизни) и выделяются пунктирными или осветлёнными концами.\n- **5 цветовых схем:** Окрашивайте линии жизни уникально для каждого человека, по фамилии, поколению, ветви семьи или полу.\n- **Гибкая раскладка:** Выбирайте вертикальную (классическая шкала Gramps сверху вниз) или горизонтальную (слева направо) ориентацию, обращайте ось времени или включайте компактное размещение полос.\n- **Экспорт:** Экспортируйте аккуратные файлы на светлом фоне в **SVG**, **PNG**, **PDF** или HTML для печати."
+    },
+    "sv": {
+      "title": "Livslinjediagram",
+      "description": "Tidsskalat genealogiskt förfäders- och ättlingsdiagram inspirerat av Gramps LifeLineChartView, där varje livslängd placeras på en kronologisk axel med äktenskaps- och förälder–barn-kopplingar, datumuppskattning samt export till SVG, PNG, PDF och utskrift.",
+      "readme": "Ett tidsskalat genealogiskt diagram inspirerat av Gramps-tillägget **LifeLineChartView** och layoutbiblioteket `life_line_chart`. Varje person ritas som en kronologisk livslängdsstapel placerad på en gemensam kalendertidslinje, vilket gör det lätt att snabbt se överlappande generationer, livslängder, äktenskap och familjegrenar.\n\n### Höjdpunkter\n\n- **Förfäders- och ättlingslägen:** Växla mellan att följa förfäder bakåt i tiden och att följa ättlingar framåt från rotpersonen.\n- **Verklig kronologisk axel:** Livslinjer justeras mot kalenderår med automatiska stödlinjer och årsetiketter.\n- **Smart datumuppskattning:** Saknade födelse-, äktenskaps- och dödsdatum uppskattas utifrån familjesammanhanget (föräldrars äktenskap, barns födslar eller förväntad livslängd) och visas med streckade eller tonade ändar.\n- **5 färgscheman:** Färglägg livslinjer unikt per person, efter efternamn, generation, familjegren eller kön.\n- **Flexibel layout:** Välj vertikal (klassisk Gramps-tidslinje uppifrån och ned) eller horisontell (vänster till höger) riktning, vänd tidsaxeln eller slå på kompakt radpackning.\n- **Export:** Exportera rena filer på ljus pappersbakgrund som **SVG**, **PNG**, **PDF** eller utskriftsvänlig HTML."
+    },
+    "uk": {
+      "title": "Діаграма ліній життя",
+      "description": "Хронологічна генеалогічна діаграма предків і нащадків, натхненна Gramps LifeLineChartView: тривалість життя на осі часу, зв’язки шлюбів і батьків із дітьми, оцінка дат та експорт у SVG, PNG, PDF і для друку.",
+      "readme": "Хронологічна генеалогічна діаграма, натхненна додатком **LifeLineChartView** для Gramps і бібліотекою компонування `life_line_chart`. Кожну особу зображено як хронологічну смужку тривалості життя на спільній календарній шкалі, завдяки чому одразу видно покоління, що перетинаються, тривалість життя, шлюби та гілки родини.\n\n### Основні можливості\n\n- **Режими предків і нащадків:** Перемикайтеся між простеженням предків у минуле та нащадків уперед від кореневої особи.\n- **Справжня хронологічна вісь:** Лінії життя вирівнюються за календарними роками з автоматичною сіткою та підписами років.\n- **Розумна оцінка дат:** Відсутні дати народження, шлюбу та смерті оцінюються за родинним контекстом (шлюб батьків, народження дітей або очікувана тривалість життя) і позначаються пунктирними чи приглушеними краями.\n- **5 колірних схем:** Забарвлюйте лінії життя унікально для кожної особи, за прізвищем, поколінням, гілкою родини або статтю.\n- **Гнучке розташування:** Обирайте вертикальну (класична шкала Gramps зверху вниз) або горизонтальну (зліва направо) орієнтацію, обертайте вісь часу або вмикайте компактне розміщення смуг.\n- **Експорт:** Експортуйте охайні файли на світлому тлі у форматах **SVG**, **PNG**, **PDF** або HTML для друку."
+    }
+  },
+  "author": "Przemek Wiech (inspired by Gramps LifeLineChartView)",
+  "homepageUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "protocolVersion": "1",
+  "networkAccess": [],
+  "supportedFormats": [
+    "simple"
+  ],
+  "capabilities": {
+    "queries": [
+      "getAncestors",
+      "getDescendants"
+    ],
+    "requiresCompleteDataset": false
+  },
+  "version": "0.1.4",
+  "license": "MIT",
+  "repositoryUrl": "https://github.com/PeWu/life-line-chart-oaks",
+  "readme": "A time-scaled genealogical chart inspired by the Gramps **LifeLineChartView** addon and the `life_line_chart` layout library. Each person is drawn as a chronological lifespan bar positioned on a shared calendar timeline, making it easy to see overlapping generations, lifespans, marriages, and family branches at a glance.\n\n### Highlights\n\n- **Ancestor & descendant modes:** Switch between tracing ancestors backward in time and tracing descendants forward from the root person.\n- **Real chronological axis:** Lifespans align to calendar years with automatic gridlines and year labels.\n- **Smart date estimation:** Missing birth, marriage, and death dates are estimated from family context (parents' marriage, children's births, or expected lifespan) and styled with dashed/faded ends.\n- **5 color schemes:** Color lifelines uniquely per person, by surname, by generation, by family branch, or by sex.\n- **Flexible layout:** Choose vertical (classic Gramps top-to-bottom timeline) or horizontal (left-to-right) orientation, reverse the time axis, or toggle compact lane packing.\n- **Exports:** Export clean light-paper **SVG**, **PNG**, **PDF**, or printable HTML.",
+  "changelog": [
+    {
+      "version": "0.1.4",
+      "date": "2026-12-27",
+      "changes": [
+        "Add interface translations and plugin descriptions for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), alongside English and Polish.",
+        "Normalize regional locale tags using the primary language subtag, including the printable HTML language attribute, and clean up plugin README wording and formatting."
+      ]
+    },
+    {
+      "version": "0.1.3",
+      "date": "2026-12-23",
+      "changes": [
+        "Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.",
+        "Remove the default browser focus border on mouse clicks while keeping keyboard focus outlines visible.",
+        "Upgrade to @oaksjs/plugin 0.1.10."
+      ]
+    },
+    {
+      "version": "0.1.2",
+      "date": "2026-12-22",
+      "changes": [
+        "Upgrade to @oaksjs/plugin 0.1.9 and @oaksjs/devtools 0.3.4.",
+        "Preserve date qualifiers and placeholders, prevent spouse display from dropping descendant branches, guard exports and cancelled loads, decouple init readiness, strip interactive buttons in static SVG, and standardize Space/Enter keys."
+      ]
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-21",
+      "changes": [
+        "Make horizontal orientation the default layout for the Life Line Chart."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-21",
+      "changes": [
+        "Initial OAKS v1 release of the Life Line Chart plugin inspired by Gramps `LifeLineChartView` and `life_line_chart`.",
+        "Time-scaled Ancestor and Descendant chart modes with chronological year gridlines, marriage connections, and parent–child links.",
+        "Multi-pass date estimation for missing birth, death, and marriage dates with visual distinction for estimated spans.",
+        "Configurable generation depth, 5 color schemes (unique, surname, generation, family, sex), vertical/horizontal orientation, axis flipping, and compact lane packing.",
+        "Full OAKS v1 support: light and dark themes, English and Polish localization, pan/zoom viewport, selection pill with re-rooting, partial-dataset notice, and SVG, PNG, PDF, and print exports."
+      ]
+    }
+  ],
+  "releaseDate": "2026-12-27",
+  "bundleUrl": "https://pewu.github.io/life-line-chart-oaks/v0.1.4/plugin.js",
+  "sha256": "f7d3cbff5f315a8bf2f325d82a6cfbc188d71f62667d6fd9238d0157c15f1c74"
+}
