@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.4] - 2026-12-27
+
+- Add interface translations and plugin descriptions for 13 additional languages (Bulgarian, Czech, German, Spanish, Finnish, French, Hungarian, Italian, Dutch, Portuguese, Russian, Swedish, and Ukrainian), alongside English and Polish.
+- Normalize regional locale tags using the primary language subtag, including the printable HTML language attribute, and clean up plugin README wording and formatting.
+
 ## [0.1.3] - 2026-12-23
 
 - Switch the selected person highlight ring to a neutral border with a soft halo using the shared OAKS selection theme tokens.

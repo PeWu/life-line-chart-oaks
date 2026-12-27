@@ -207,6 +207,20 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       expect(String(printExport.data)).toContain('lang="pl"');
       expect(String(printExport.data)).toContain('Wykres linii życia');
 
+      // Regional locale tags normalize to primary subtag and unknown locales fall back to en
+      await host.setLocale('de-DE');
+      await vi.waitFor(() =>
+        expect(host.settingsSchemas.at(-1)?.sections[0]?.title).toBe('Diagramm'),
+      );
+      const dePrint = await host.exportChart('print-html');
+      expect(String(dePrint.data)).toContain('lang="de"');
+      expect(String(dePrint.data)).toContain('Lebenslinien-Diagramm');
+
+      await host.setLocale('ja-JP');
+      await vi.waitFor(() => expect(host.settingsSchemas.at(-1)?.sections[0]?.title).toBe('Chart'));
+      const fallbackPrint = await host.exportChart('print-html');
+      expect(String(fallbackPrint.data)).toContain('lang="en"');
+
       for (const out of [svgExport, printExport]) {
         const doc = new DOMParser().parseFromString(String(out.data), 'text/html');
         expect(doc.querySelector('svg .llc-person title')).not.toBeNull();

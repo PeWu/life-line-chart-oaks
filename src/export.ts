@@ -5,7 +5,7 @@
 import type { ExportFormat, ExportOptions, ExportResult, SimpleData } from '@oaksjs/plugin';
 import { escapeHtml } from '@oaksjs/plugin/helpers';
 import { jsPDF } from 'jspdf';
-import type { LifeLineMessages } from './i18n.js';
+import { resolveLocale, type LifeLineMessages } from './i18n.js';
 import { buildLifeLineLayout } from './layout.js';
 import { renderLifeLineChart } from './renderer.js';
 import type { PluginSettings } from './settings.js';
@@ -158,7 +158,7 @@ export async function exportLifeLineChart(params: ExportLifeLineParams): Promise
 
   if (format === 'print-html') {
     const { svg } = buildStandaloneSvg(params);
-    const lang = locale.toLowerCase().startsWith('pl') ? 'pl' : 'en';
+    const lang = resolveLocale(locale);
     const title = escapeHtml(messages.printTitle);
     return {
       mimeType: 'text/html',
