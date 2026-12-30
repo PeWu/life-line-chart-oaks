@@ -72,9 +72,9 @@ body,
   color: #0f172a;
 }
 
-@media (max-width: 420px) {
+@media (max-width: 600px) {
   .oaks-selection-pill {
-    bottom: 60px;
+    bottom: 76px;
     max-width: calc(100% - 28px);
     overflow: hidden;
   }

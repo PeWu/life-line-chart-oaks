@@ -162,10 +162,13 @@ describe('Life Line Chart OAKS protocol integration (createMockPluginHost)', () 
       expect(pillBtn).not.toBeNull();
       expect(pillBtn?.textContent).toContain('Show chart for this person');
 
-      // Double-click re-roots on father
+      // Double-click (click detail=2 followed by dblclick) re-roots on father exactly once
+      const rootReqsBefore = host.rootRequests.length;
+      fatherNode.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 }));
       fatherNode.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
       await host.flush();
-      expect(host.rootRequests).toContain('I2');
+      expect(host.rootRequests).toHaveLength(rootReqsBefore + 1);
+      expect(host.rootRequests.at(-1)).toBe('I2');
 
       // Switch to Descendant chart mode -> queries getDescendants
       const queriesBefore = host.queries.length;

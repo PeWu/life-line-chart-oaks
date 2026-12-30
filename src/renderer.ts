@@ -449,9 +449,7 @@ export function renderLifeLineChart(
     if (!options.forExport) {
       personGroup.addEventListener('click', (e: MouseEvent) => {
         e.stopPropagation();
-        if (e.detail >= 2) {
-          callbacks.onFocusPerson?.(ind.id);
-        } else {
+        if (e.detail <= 1) {
           callbacks.onSelectPerson?.(ind.id);
         }
       });
